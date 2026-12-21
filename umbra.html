@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#09090d">
+    <meta name="description" content="UMBRA — Beyond Intelligence.">
+    <title>UMBRA — Beyond Intelligence</title>
+    <link rel="icon" type="image/png" href="logo-umbra.png">
+    <link rel="stylesheet" href="umbra.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+  />
+  
+
+    <div class="app-shell">
+        <aside class="sidebar">
+            <a class="brand" href="#" aria-label="Umbra home">
+                <span class="brand-mark">◈</span>
+                <span>UMBRA</span>
+            </a>
+
+            <button class="new-chat-button" id="newChat" type="button">
+                <span>＋</span>
+                New conversation
+            </button>
+
+            <button class="history-button" id="openHistoryButton" type="button">
+                <span>◷</span>
+                Conversation history
+            </button>
+
+            <div class="sidebar-section">
+                <span class="sidebar-label">WORKSPACE</span>
+                <button class="sidebar-link active" id="assistantTab" type="button">
+                    <span class="sidebar-icon">◉</span>
+                    <span>Assistant</span>
+                </button>
+                <button class="sidebar-link" id="chessTab" type="button">
+                    <span class="sidebar-icon">♞</span>
+                    <span>Chess</span>
+                </button>
+                <button class="sidebar-link" id="educationTab" type="button">
+                    <span class="sidebar-icon">🎓</span>
+                    <span>Education</span>
+                </button>
+                <button class="sidebar-link" id="set" type="button">
+                    <span class="sidebar-icon">⚙</span>
+                    <span>Custom instructions</span>
+                </button>
+                <button class="sidebar-link" id="logout" type="button" onclick="clearMemory()">
+                    <span class="sidebar-icon">⎋</span>
+                    <span>Clear Memory</span>
+                </button>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-version">
+                    <span>UMBRA</span>
+                    <span>VERSION 1.0.0</span>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-area">
+            <section class="content-area">
+                <div class="welcome-screen" id="welcomeScreen">
+                    <div class="welcome-orb">
+                        <div class="orb-core"></div>
+                        <div class="orb-ring"></div>
+                    </div>
+
+                    <div class="welcome-eyebrow">
+                        <span class="eyebrow-line animate__animated animate__tada"></span>
+                        INTELLIGENCE, REIMAGINED
+                        <span class="eyebrow-line"></span>
+                    </div>
+
+                    <h1>Think beyond<span>.</span></h1>
+                    <p class="welcome-description">
+                        A different perspective. A smarter way forward.
+                    </p>
+
+                    <div class="suggestion-grid">
+                        <button class="suggestion-card" data-prompt="Send a message to ___ saying ___.">
+                            <span class="suggestion-icon">✳</span>
+                            <span class="suggestion-title">Send Whatsapp Messages</span>
+                            <span class="suggestion-description">Connect and communicate directly from Umbra.</span>
+                            <span class="suggestion-arrow">↗</span>
+                        </button>
+
+                        <button class="suggestion-card" data-prompt="Add ___ to my calendar.">
+                            <span class="suggestion-icon">⌘</span>
+                            <span class="suggestion-title">Plan your day</span>
+                            <span class="suggestion-description">Build your schedule with Umbra.</span>
+                            <span class="suggestion-arrow">↗</span>
+                        </button>
+
+                        <button class="suggestion-card" data-prompt="Help me solve a difficult problem.">
+                            <span class="suggestion-icon">⌕</span>
+                            <span class="suggestion-title">Solve a problem</span>
+                            <span class="suggestion-description">Break down challenges and find answers.</span>
+                            <span class="suggestion-arrow">↗</span>
+                        </button>
+
+                        <button class="suggestion-card" data-prompt="Give me five original ideas for something useful I could create.">
+                            <span class="suggestion-icon">✧</span>
+                            <span class="suggestion-title">Explore ideas</span>
+                            <span class="suggestion-description">Think creatively. Go further.</span>
+                            <span class="suggestion-arrow">↗</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="container" class="conversation" aria-live="polite"></div>
+
+                <div id="chessWorkspace" class="chess-workspace" hidden>
+                    <div class="chess-warning-card" id="chessWarningCard">
+                        <span class="chess-warning-badge">CHAOS WARNING</span>
+                        <h2>Chess Against Umbra</h2>
+                        <p>
+                            Warning: Umbra is not an AI designed for chess. Umbra tries to play real chess moves as Black, but because it is an LLM it can sometimes hallucinate illegal moves or spawn pieces out of nowhere. You play White and move first, while your own moves follow standard chess rules.
+                        </p>
+                        <button class="primary-button" id="startChessButton" type="button">
+                            I understand, start game
+                        </button>
+                    </div>
+
+                    <div class="chess-game-panel" id="chessGamePanel" hidden>
+                        <div class="chess-header">
+                            <div>
+                                <span class="chess-kicker">UNRESTRICTED AI BOARD</span>
+                                <h2 id="chessTurnStatus">Your turn (White)</h2>
+                            </div>
+                            <button class="secondary-button" id="resetChessButton" type="button">
+                                New chess game
+                            </button>
+                        </div>
+
+                        <div class="chess-board" id="chessBoard" role="grid" aria-label="Chess board"></div>
+
+                        <div class="chess-log" id="chessLog"></div>
+                    </div>
+                </div>
+
+                <div id="educationWorkspace" class="education-workspace" hidden>
+                    <iframe
+                        id="educationFrame"
+                        class="education-iframe"
+                        src="https://staklabs.github.io/EduMate/"
+                        title="EduMate Education Workspace"
+                        loading="lazy"
+                    ></iframe>
+                </div>
+            </section>
+
+            <section class="composer-area" id="composerArea">
+                <div class="composer-status" id="umbraStatus" aria-live="polite"></div>
+
+                <div class="composer">
+                    <div class="composer-file" id="filePreview" hidden>
+                        <span class="file-preview-icon">↗</span>
+                        <span id="fileName"></span>
+                        <button id="removeFile" type="button" aria-label="Remove file">×</button>
+                    </div>
+                    <button class="tool-button" id="screenButton" type="button" title="Capture screen">
+    <span>▢</span>
+    <span class="tool-text">Screen</span>
+</button>
+
+                    <textarea
+                        id="userMessageInput"
+                        rows="1"
+                        placeholder="Message Umbra..."
+                        autocomplete="off"
+                    ></textarea>
+
+                    <div class="composer-toolbar">
+                        <div class="composer-tools">
+                            <button class="tool-button" id="fileButton" type="button" title="Attach a file">
+                                <span>＋</span>
+                                <span class="tool-text">Attach</span>
+                            </button>
+
+                            <button class="tool-button" id="voiceToggleButton" type="button" title="Voice input">
+                                <span>◖</span>
+                                <span class="tool-text">Voice</span>
+                            </button>
+
+                            <div class="toolbar-divider"></div>
+
+                            <select id="modeSelector" aria-label="Assistant mode">
+                                <option>Normal</option>
+                                <option>Study and Learn</option>
+                                <option>Coding Expert</option>
+                                <option>Brainstorm</option>
+                                <option>Think for Longer</option>
+                                <option>Draw an Image</option>
+                                <option>Shopping Research</option>
+                            </select>
+                        </div>
+
+                        <div class="composer-actions">
+                            <span class="enter-hint">ENTER TO SEND</span>
+                            <button id="sendMessageButton" type="button" aria-label="Send message">
+                                <span>↑</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <input type="file" id="fileInput" hidden>
+                </div>
+
+                <p class="disclaimer">
+                    UMBRA CAN MAKE MISTAKES. VERIFY IMPORTANT INFORMATION.
+                </p>
+            </section>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="instructionsModal" hidden>
+        <div class="modal">
+            <div class="modal-header">
+                <div>
+                    <span class="modal-eyebrow">PERSONALISATION</span>
+                    <h2>Custom instructions</h2>
+                </div>
+                <button class="modal-close" id="closeInstructions" type="button">×</button>
+            </div>
+
+            <p class="modal-description">
+                Shape how Umbra responds to you. Your instructions are saved locally.
+            </p>
+
+            <textarea
+                id="instructions"
+                class="instructions-input"
+                placeholder="For example: Keep answers concise, explain code step by step..."
+            ></textarea>
+
+            <div class="modal-footer">
+                <button class="secondary-button" id="cancelInstructions" type="button">Cancel</button>
+                <button class="primary-button" id="saveInstructions" type="button">Save instructions</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="historyModal" hidden>
+        <div class="modal history-modal">
+            <div class="modal-header">
+                <div>
+                    <span class="modal-eyebrow">ARCHIVED SESSIONS (MAX 5)</span>
+                    <h2>Conversation history</h2>
+                </div>
+                <button class="modal-close" id="closeHistoryModal" type="button">×</button>
+            </div>
+
+            <p class="modal-description">
+                Select a saved conversation to restore its messages and context, or delete entries you no longer need.
+            </p>
+
+            <div id="historyList" class="history-list"></div>
+
+            <div class="modal-footer">
+                <button class="secondary-button" id="closeHistoryButton" type="button">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="umbra.js"></script>
+</body>
+</html>
